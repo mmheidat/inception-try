@@ -1,0 +1,9 @@
+# Ignore unnecessary files
+*.md
+*.log
+.git
+.gitignore
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

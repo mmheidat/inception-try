@@ -1,0 +1,41 @@
+[mysqld]
+# Basic settings
+user                    = mysql
+pid-file                = /run/mysqld/mysqld.pid
+socket                  = /run/mysqld/mysqld.sock
+port                    = 3306
+basedir                 = /usr
+datadir                 = /var/lib/mysql
+tmpdir                  = /tmp
+lc-messages-dir         = /usr/share/mysql
+
+# Network settings
+bind-address            = 0.0.0.0
+max_connections         = 100
+
+# Fine tuning
+key_buffer_size         = 16M
+max_allowed_packet      = 16M
+thread_stack            = 192K
+thread_cache_size       = 8
+myisam-recover-options  = BACKUP
+
+# Query cache
+query_cache_limit       = 1M
+query_cache_size        = 16M
+
+# General and slow log
+general_log_file        = /var/log/mysql/mysql.log
+general_log             = 1
+log_error               = /var/log/mysql/error.log
+
+# Security settings
+skip-name-resolve
+
+# InnoDB settings
+innodb_buffer_pool_size = 128M
+innodb_log_file_size    = 64M
+innodb_file_per_table   = 1
+innodb_open_files       = 400
+innodb_io_capacity      = 400
+innodb_flush_method     = O_DIRECT
