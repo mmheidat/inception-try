@@ -1,0 +1,14 @@
+#!/bin/sh
+
+if [ ! -f /etc/self-signed.crt ]; then
+    openssl \
+        req -x509 \
+        -nodes \
+        -subj "/CN=mmheidat.42.fr" \
+        -addext "subjectAltName=DNS:mmheidat.42.fr" \
+        -days 365 \
+        -newkey rsa:2048 -keyout /etc/self-signed.key \
+        -out /etc/self-signed.crt
+fi
+
+nginx -g 'daemon off;'
